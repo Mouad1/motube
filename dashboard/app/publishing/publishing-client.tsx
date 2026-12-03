@@ -65,11 +65,11 @@ export default function PublishingClient({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Publication</h1>
-          <p className="text-white/50 text-sm mt-1">Gérer la publication sur YouTube et les réseaux sociaux</p>
+          <h1 className="text-2xl font-bold text-foreground">Publication</h1>
+          <p className="text-muted-foreground text-sm mt-1">Gérer la publication sur YouTube et les réseaux sociaux</p>
         </div>
         <div className="flex gap-3 text-sm">
-          <span className="text-white/50">{pendingCount} en attente</span>
+          <span className="text-muted-foreground">{pendingCount} en attente</span>
           <span className="text-green-400">{publishedCount} publiées</span>
           {failedCount > 0 && <span className="text-red-400">{failedCount} échouées</span>}
         </div>
@@ -80,12 +80,12 @@ export default function PublishingClient({
         {(["youtube", "tiktok", "instagram", "twitter"] as const).map((platform) => {
           const connected = platform === "youtube" ? isYouTubeConnected : false;
           return (
-            <div key={platform} className="rounded-xl border border-white/10 bg-white/5 p-4 flex items-center gap-3">
+            <div key={platform} className="rounded-xl border border-border bg-card p-4 flex items-center gap-3">
               <span className="text-2xl">{PLATFORM_ICONS[platform]}</span>
               <div className="flex-1 min-w-0">
-                <p className="font-medium text-sm text-white capitalize">{platform}</p>
+                <p className="font-medium text-sm text-foreground capitalize">{platform}</p>
                 <span className={`text-xs px-2 py-0.5 rounded-full inline-block mt-1 ${
-                  connected ? "bg-green-500/20 text-green-400" : "bg-white/10 text-white/40"
+                  connected ? "bg-green-500/20 text-green-700" : "bg-secondary text-muted-foreground"
                 }`}>
                   {connected ? "Connecté" : "Non connecté"}
                 </span>
@@ -105,23 +105,23 @@ export default function PublishingClient({
       {!isYouTubeConnected && (
         <div className="rounded-xl border border-teal-500/20 bg-teal-500/5 p-6">
           <h2 className="text-sm font-semibold text-teal-400 mb-3">Setup YouTube OAuth</h2>
-          <ol className="space-y-2 text-sm text-white/60 list-decimal list-inside">
-            <li>Ajoute <code className="text-white/80 bg-white/10 px-1 rounded">YOUTUBE_CLIENT_ID</code> et{" "}
-              <code className="text-white/80 bg-white/10 px-1 rounded">YOUTUBE_CLIENT_SECRET</code> dans <code className="text-white/80 bg-white/10 px-1 rounded">.env.local</code></li>
+          <ol className="space-y-2 text-sm text-muted-foreground list-decimal list-inside">
+            <li>Ajoute <code className="text-foreground bg-secondary px-1 rounded">YOUTUBE_CLIENT_ID</code> et{" "}
+              <code className="text-foreground bg-secondary px-1 rounded">YOUTUBE_CLIENT_SECRET</code> dans <code className="text-foreground bg-secondary px-1 rounded">.env.local</code></li>
             <li>URI de redirection dans Google Cloud Console :{" "}
-              <code className="text-white/80 bg-white/10 px-1 rounded">http://localhost:3000/api/auth/youtube/callback</code></li>
-            <li>Clique sur <strong className="text-white">"Connecter"</strong> à côté de YouTube ci-dessus</li>
+              <code className="text-foreground bg-secondary px-1 rounded">http://localhost:3000/api/auth/youtube/callback</code></li>
+            <li>Clique sur <strong className="text-foreground">&quot;Connecter&quot;</strong> à côté de YouTube ci-dessus</li>
           </ol>
         </div>
       )}
 
       {/* Publications list */}
       <div>
-        <h2 className="text-sm font-medium text-white/70 mb-4">File de publication</h2>
+        <h2 className="text-sm font-medium text-muted-foreground mb-4">File de publication</h2>
         {publications.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/10 p-12 text-center">
-            <Upload size={28} className="mx-auto mb-3 text-white/20" />
-            <p className="text-white/30 text-sm">Aucune publication — rends et publie un épisode d&apos;abord</p>
+          <div className="rounded-xl border border-dashed border-border p-12 text-center">
+            <Upload size={28} className="mx-auto mb-3 text-muted-foreground/40" />
+            <p className="text-muted-foreground/60 text-sm">Aucune publication — rends et publie un épisode d&apos;abord</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -132,12 +132,12 @@ export default function PublishingClient({
 
               return (
                 <div key={pub.id}
-                  className="flex items-center gap-4 p-4 rounded-xl border border-white/10 bg-white/5 hover:bg-white/8 transition-colors">
+                  className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card hover:bg-secondary/40 transition-colors">
                   <span className="text-xl shrink-0">{PLATFORM_ICONS[pub.platform] ?? "📤"}</span>
 
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{pub.episode_title}</p>
-                    <p className="text-xs text-white/40 mt-0.5">
+                    <p className="text-sm font-medium text-foreground truncate">{pub.episode_title}</p>
+                    <p className="text-xs text-muted-foreground/70 mt-0.5">
                       {pub.platform} · {new Date(pub.created_at).toLocaleDateString("fr-FR")}
                       {pub.published_at && ` · publié le ${new Date(pub.published_at).toLocaleDateString("fr-FR")}`}
                     </p>

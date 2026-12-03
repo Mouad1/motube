@@ -17,7 +17,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   if (process.env.DASHBOARD_ALLOW_REMOTE === "1") {
     return NextResponse.next();
   }

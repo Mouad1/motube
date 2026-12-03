@@ -140,10 +140,10 @@ export default function AnalyticsPage() {
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
-                  <XAxis dataKey="date" tick={{ fill: "#62625b", fontSize: 11 }} />
-                  <YAxis tick={{ fill: "#62625b", fontSize: 11 }} />
-                  <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #e0e0d9", borderRadius: 8 }}
-                    labelStyle={{ color: "#211922" }} itemStyle={{ color: "#0d9488" }} />
+                  <XAxis dataKey="date" tick={{ fill: "#6a6a6a", fontSize: 11 }} />
+                  <YAxis tick={{ fill: "#6a6a6a", fontSize: 11 }} />
+                  <Tooltip contentStyle={{ background: "#faf5e8", border: "1px solid #e5e5e5", borderRadius: 8 }}
+                    labelStyle={{ color: "#0a0a0a" }} itemStyle={{ color: "#0d9488" }} />
                   <Area type="monotone" dataKey="views" stroke="#14b8a6" fill="url(#viewsGrad)" strokeWidth={2} />
                 </AreaChart>
               </ResponsiveContainer>
@@ -160,9 +160,9 @@ export default function AnalyticsPage() {
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={snapshots}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
-                  <XAxis dataKey="date" tick={{ fill: "#62625b", fontSize: 11 }} />
-                  <YAxis tick={{ fill: "#62625b", fontSize: 11 }} tickFormatter={(v) => `$${v}`} />
-                  <Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #e0e0d9", borderRadius: 8 }}
+                  <XAxis dataKey="date" tick={{ fill: "#6a6a6a", fontSize: 11 }} />
+                  <YAxis tick={{ fill: "#6a6a6a", fontSize: 11 }} tickFormatter={(v) => `$${v}`} />
+                  <Tooltip contentStyle={{ background: "#faf5e8", border: "1px solid #e5e5e5", borderRadius: 8 }}
                     formatter={(v) => [`$${Number(v ?? 0).toFixed(2)}`, "Revenue"]} />
                   <Bar dataKey="estimatedRevenue" fill="#22c55e" radius={[4, 4, 0, 0]} />
                 </BarChart>
@@ -196,7 +196,7 @@ export default function AnalyticsPage() {
                       <span className="text-xs bg-muted text-muted-foreground rounded px-2 py-0.5 shrink-0 capitalize">{v.template}</span>
                       {v.url ? (
                         <a href={v.url} target="_blank" rel="noopener noreferrer"
-                          className="text-sm text-white hover:text-teal-400 truncate">{v.title}</a>
+                          className="text-sm text-foreground hover:text-primary truncate">{v.title}</a>
                       ) : (
                         <span className="text-sm text-foreground truncate">{v.title}</span>
                       )}

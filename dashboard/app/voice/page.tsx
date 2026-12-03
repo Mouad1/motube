@@ -31,11 +31,11 @@ function QuotaBar({ used, total }: { used: number; total: number }) {
   const color = pct > 80 ? "bg-red-500" : pct > 60 ? "bg-amber-500" : "bg-teal-500";
   return (
     <div className="space-y-1">
-      <div className="flex justify-between text-xs text-white/50">
+      <div className="flex justify-between text-xs text-muted-foreground">
         <span>Quota ElevenLabs ce mois</span>
         <span>{total - used} / {total} chars restants</span>
       </div>
-      <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+      <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
         <div className={`h-full rounded-full transition-all ${color}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -45,7 +45,7 @@ function QuotaBar({ used, total }: { used: number; total: number }) {
 function Slider({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
   return (
     <div className="space-y-1">
-      <div className="flex justify-between text-xs text-white/50">
+      <div className="flex justify-between text-xs text-muted-foreground">
         <span>{label}</span>
         <span>{value.toFixed(2)}</span>
       </div>
@@ -153,35 +153,35 @@ export default function VoicePage() {
     <div className="p-8 space-y-6">
       <div className="flex items-start justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Voix</h1>
-          <p className="text-white/50 text-sm mt-1">Configuration ElevenLabs — voix et paramètres TTS</p>
+          <h1 className="text-2xl font-bold text-foreground">Voix</h1>
+          <p className="text-muted-foreground text-sm mt-1">Configuration ElevenLabs — voix et paramètres TTS</p>
         </div>
         {data && <div className="w-72"><QuotaBar used={quotaUsed} total={QUOTA_TOTAL} /></div>}
       </div>
 
       {/* Settings panel */}
-      <div className="rounded-xl border border-white/10 bg-white/5">
+      <div className="rounded-xl border border-border bg-card">
         <button onClick={() => setShowSettings(!showSettings)}
-          className="w-full flex items-center justify-between px-5 py-4 text-sm font-medium text-white/80 hover:text-white transition-colors">
+          className="w-full flex items-center justify-between px-5 py-4 text-sm font-medium text-foreground/80 hover:text-foreground transition-colors">
           <span className="flex items-center gap-2"><Mic size={14} /> Paramètres TTS</span>
           {showSettings ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
         </button>
         {showSettings && (
-          <div className="px-5 pb-5 space-y-4 border-t border-white/10 pt-4">
+          <div className="px-5 pb-5 space-y-4 border-t border-border pt-4">
             <div>
-              <label className="text-xs text-white/50 mb-1.5 block">Modèle</label>
+              <label className="text-xs text-muted-foreground mb-1.5 block">Modèle</label>
               <select value={model} onChange={(e) => setModel(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white">
-                {MODELS.map((m) => <option key={m.id} value={m.id} className="bg-neutral-900">{m.label}</option>)}
+                className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground">
+                {MODELS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
               </select>
             </div>
             <Slider label="Stability" value={stability} onChange={setStability} />
             <Slider label="Similarity Boost" value={similarity} onChange={setSimilarity} />
             <div>
-              <label className="text-xs text-white/50 mb-1.5 block">Texte de prévisualisation</label>
+              <label className="text-xs text-muted-foreground mb-1.5 block">Texte de prévisualisation</label>
               <textarea value={previewText} onChange={(e) => setPreviewText(e.target.value)}
                 rows={2} maxLength={200}
-                className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white resize-none" />
+                className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground resize-none" />
             </div>
           </div>
         )}
@@ -190,7 +190,7 @@ export default function VoicePage() {
       {/* Favoris */}
       {(profilesData?.voices?.length ?? 0) > 0 && (
         <div>
-          <h2 className="text-sm font-medium text-white/70 mb-3 flex items-center gap-2">
+          <h2 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
             <Star size={13} className="text-amber-400 fill-amber-400" /> Favoris
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -202,16 +202,16 @@ export default function VoicePage() {
                   className="flex items-center gap-3 p-3 rounded-xl border border-amber-400/20 bg-amber-400/5 hover:bg-amber-400/10 transition-colors">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-white truncate">{p.name}</span>
+                      <span className="text-sm font-medium text-foreground truncate">{p.name}</span>
                       {p.is_default === 1 && (
                         <span className="text-xs px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-400 shrink-0">défaut</span>
                       )}
                     </div>
-                    <p className="text-xs text-white/30 font-mono mt-0.5">{p.language} · {p.elevenlabs_id?.slice(0, 8)}…</p>
+                    <p className="text-xs text-muted-foreground/70 font-mono mt-0.5">{p.language} · {p.elevenlabs_id?.slice(0, 8)}…</p>
                     {voice?.labels && (
                       <div className="flex gap-1 mt-1 flex-wrap">
                         {Object.entries(voice.labels).slice(0, 3).map(([k, v]) => (
-                          <span key={k} className="text-xs text-white/30 bg-white/5 px-1.5 py-0.5 rounded">{v}</span>
+                          <span key={k} className="text-xs text-muted-foreground/60 bg-secondary/60 px-1.5 py-0.5 rounded">{v}</span>
                         ))}
                       </div>
                     )}
@@ -224,7 +224,7 @@ export default function VoicePage() {
                         className={`p-1.5 rounded-lg border transition-colors ${
                           isPlaying
                             ? "border-teal-500/40 bg-teal-500/10 text-teal-400"
-                            : "border-white/10 text-white/40 hover:text-white hover:bg-white/10"
+                            : "border-border text-muted-foreground hover:text-foreground hover:bg-secondary"
                         }`}>
                         {isPlaying ? <Loader2 size={12} className="animate-spin" /> : <Play size={12} />}
                       </button>
@@ -235,8 +235,8 @@ export default function VoicePage() {
                       title="Définir par défaut"
                       className={`p-1.5 rounded-lg border transition-colors ${
                         p.is_default === 1
-                          ? "border-teal-500/40 bg-teal-500/10 text-teal-400"
-                          : "border-white/10 text-white/30 hover:text-amber-400 hover:border-amber-400/30"
+                          ? "border-teal-500/40 bg-teal-500/10 text-teal-600"
+                          : "border-border text-muted-foreground/60 hover:text-amber-500 hover:border-amber-400/30"
                       }`}>
                       <Star size={12} className={p.is_default === 1 ? "fill-teal-400" : ""} />
                     </button>
@@ -251,17 +251,17 @@ export default function VoicePage() {
       {/* Voix ElevenLabs */}
       <div>
         <div className="flex items-center gap-3 mb-4">
-          <h2 className="text-sm font-medium text-white/70">Voix disponibles ElevenLabs</h2>
+          <h2 className="text-sm font-medium text-muted-foreground">Voix disponibles ElevenLabs</h2>
           <div className="relative flex-1 max-w-xs">
-            <Search size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" />
+            <Search size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground/50" />
             <input value={search} onChange={(e) => setSearch(e.target.value)}
               placeholder="Rechercher..."
-              className="w-full pl-8 pr-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder:text-white/30" />
+              className="w-full pl-8 pr-3 py-1.5 bg-background border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground/50" />
           </div>
         </div>
 
         {isLoading && (
-          <div className="flex items-center gap-2 text-white/40 text-sm py-8 justify-center">
+          <div className="flex items-center gap-2 text-muted-foreground text-sm py-8 justify-center">
             <Loader2 size={14} className="animate-spin" /> Chargement des voix...
           </div>
         )}
@@ -285,17 +285,17 @@ export default function VoicePage() {
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer transition-colors ${
                     isSelected
                       ? "border-teal-500/40 bg-teal-500/10"
-                      : "border-white/10 bg-white/5 hover:bg-white/8"
+                      : "border-border bg-card hover:bg-secondary/60"
                   }`}>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-white">{voice.name}</span>
-                      <span className="text-xs text-white/30 capitalize">{voice.category}</span>
+                      <span className="text-sm font-medium text-foreground">{voice.name}</span>
+                      <span className="text-xs text-muted-foreground capitalize">{voice.category}</span>
                     </div>
                     {voice.labels && (
                       <div className="flex gap-1.5 mt-1 flex-wrap">
                         {Object.entries(voice.labels).map(([k, v]) => (
-                          <span key={k} className="text-xs text-white/30 bg-white/5 px-1.5 py-0.5 rounded">{v}</span>
+                          <span key={k} className="text-xs text-muted-foreground/60 bg-secondary/60 px-1.5 py-0.5 rounded">{v}</span>
                         ))}
                       </div>
                     )}
@@ -308,8 +308,8 @@ export default function VoicePage() {
                       disabled={isPlaying && playingId !== voice.voice_id}
                       className={`p-2 rounded-lg border transition-colors ${
                         isPlaying
-                          ? "border-teal-500/40 bg-teal-500/10 text-teal-400"
-                          : "border-white/10 text-white/50 hover:text-white hover:bg-white/10"
+                          ? "border-teal-500/40 bg-teal-500/10 text-teal-600"
+                          : "border-border text-muted-foreground hover:text-foreground hover:bg-secondary"
                       }`}>
                       {isPlaying ? <Loader2 size={13} className="animate-spin" /> : <Play size={13} />}
                     </button>
@@ -326,7 +326,7 @@ export default function VoicePage() {
               );
             })}
             {filtered.length === 0 && !isLoading && (
-              <p className="text-sm text-white/30 text-center py-8">Aucune voix trouvée pour "{search}"</p>
+              <p className="text-sm text-muted-foreground/60 text-center py-8">Aucune voix trouvée pour "{search}"</p>
             )}
           </div>
         )}

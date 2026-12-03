@@ -15,11 +15,11 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-56 shrink-0 border-r border-[#e0e0d9] bg-[#f6f6f3] flex flex-col h-screen sticky top-0">
+    <aside className="w-56 shrink-0 border-r border-border bg-sidebar flex flex-col h-screen sticky top-0">
       {/* Logo */}
-      <div className="h-16 flex items-center px-6 border-b border-[#e0e0d9]">
-        <span className="font-bold text-lg tracking-tight text-[#211922]">
-          mo<span className="text-[#e60023]">tube</span>
+      <div className="h-16 flex items-center px-6 border-b border-border">
+        <span className="font-bold text-lg tracking-tight text-foreground">
+          mo<span className="text-primary">tube</span>
         </span>
       </div>
 
@@ -34,8 +34,8 @@ export function Sidebar() {
               className={cn(
                 "flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors",
                 active
-                  ? "bg-[#e60023]/10 text-[#e60023]"
-                  : "text-[#62625b] hover:bg-[#e5e5e0] hover:text-[#211922]"
+                  ? "bg-primary/10 text-primary"
+                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
               )}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -46,8 +46,8 @@ export function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="px-6 py-4 border-t border-[#e0e0d9]">
-        <p className="text-xs text-[#91918c]">motube v0.1</p>
+      <div className="px-6 py-4 border-t border-border">
+        <p className="text-xs text-muted-foreground">motube v0.1</p>
       </div>
     </aside>
   );

@@ -58,6 +58,33 @@ function ensureTables(db: Database.Database) {
       revenue_usd REAL DEFAULT 0, ctr REAL DEFAULT 0, avg_duration REAL DEFAULT 0,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+    CREATE TABLE IF NOT EXISTS characters (
+      id              TEXT PRIMARY KEY,
+      slug            TEXT UNIQUE NOT NULL,
+      name            TEXT NOT NULL,
+      description     TEXT,
+      style_prompt    TEXT NOT NULL,
+      negative_prompt TEXT,
+      base_seed       INTEGER NOT NULL,
+      image_provider  TEXT NOT NULL DEFAULT 'fal-flux',
+      video_provider  TEXT NOT NULL DEFAULT 'kling',
+      lora_ref        TEXT,
+      version         INTEGER NOT NULL DEFAULT 1,
+      status          TEXT NOT NULL DEFAULT 'draft',
+      created_at      TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE TABLE IF NOT EXISTS character_sheets (
+      id            TEXT PRIMARY KEY,
+      character_id  TEXT NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
+      kind          TEXT NOT NULL,
+      image_path    TEXT NOT NULL,
+      prompt_used   TEXT NOT NULL,
+      seed_used     INTEGER NOT NULL,
+      version       INTEGER NOT NULL DEFAULT 1,
+      created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_character_sheets_char ON character_sheets(character_id);
   `);
 }
 

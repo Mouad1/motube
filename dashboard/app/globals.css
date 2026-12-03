@@ -48,60 +48,60 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ── Pinterest-inspired warm light theme ───────────────────────────── */
+/* ── Clay — warm canvas with vibrant accents ───────────────────────── */
 :root {
   /* Backgrounds */
-  --background: #ffffff;
-  --card: #ffffff;
-  --popover: #ffffff;
-  --sidebar: #f6f6f3;
+  --background: #fffaf0;
+  --card: #faf5e8;
+  --popover: #faf5e8;
+  --sidebar: #f5f0e0;
 
   /* Foregrounds */
-  --foreground: #211922;
-  --card-foreground: #211922;
-  --popover-foreground: #211922;
-  --sidebar-foreground: #211922;
+  --foreground: #0a0a0a;
+  --card-foreground: #1a1a1a;
+  --popover-foreground: #1a1a1a;
+  --sidebar-foreground: #3a3a3a;
 
-  /* Brand — Pinterest Red */
+  /* Brand — motube red */
   --primary: #e60023;
   --primary-foreground: #ffffff;
 
-  /* Secondary — warm sand */
-  --secondary: #e5e5e0;
-  --secondary-foreground: #211922;
+  /* Secondary — clay surface-strong */
+  --secondary: #ebe6d6;
+  --secondary-foreground: #0a0a0a;
 
-  /* Muted — fog */
-  --muted: #f6f6f3;
-  --muted-foreground: #62625b;
+  /* Muted */
+  --muted: #f5f0e0;
+  --muted-foreground: #6a6a6a;
 
-  /* Accent — warm sand */
-  --accent: #e5e5e0;
-  --accent-foreground: #211922;
+  /* Accent */
+  --accent: #ebe6d6;
+  --accent-foreground: #0a0a0a;
 
   /* Borders & inputs */
-  --border: #e0e0d9;
-  --input: #e0e0d9;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
   --ring: #e60023;
 
   /* Destructive */
-  --destructive: #9e0a0a;
+  --destructive: #ef4444;
 
-  /* Radius — 16px Pinterest standard */
-  --radius: 1rem;
+  /* Radius */
+  --radius: 0.875rem;
 
-  /* Charts — warm scale */
+  /* Charts — clay brand palette */
   --chart-1: #e60023;
-  --chart-2: #62625b;
-  --chart-3: #91918c;
-  --chart-4: #e5e5e0;
-  --chart-5: #211922;
+  --chart-2: #ff4d8b;
+  --chart-3: #b8a4ed;
+  --chart-4: #ffb084;
+  --chart-5: #e8b94a;
 
   /* Sidebar specifics */
   --sidebar-primary: #e60023;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e5e5e0;
-  --sidebar-accent-foreground: #211922;
-  --sidebar-border: #e0e0d9;
+  --sidebar-accent: #ebe6d6;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #e5e5e5;
   --sidebar-ring: #e60023;
 }
 
